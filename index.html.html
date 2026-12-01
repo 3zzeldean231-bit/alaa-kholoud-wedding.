@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف علاء وخلود | 10 ديسمبر 2026</title>
+  
+  <!-- خطوط عربية أنيقة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy-dark: #2c0711;
+      --burgundy-main: #4a0d1d;
+      --burgundy-light: #6d142c;
+      --gold-primary: #e5c17b;
+      --gold-light: #f6e2b3;
+      --gold-dark: #b68d40;
+      --cream-text: #fdf8f0;
+      --glass-bg: rgba(44, 7, 17, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top, var(--burgundy-light) 0%, var(--burgundy-main) 45%, var(--burgundy-dark) 100%);
+      color: var(--cream-text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* بتلات الورد المتساقطة في الخلفية */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      background: radial-gradient(circle at 30% 30%, #b52b4c, #691025);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.45;
+      animation: fall linear infinite;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* بطاقة الدعوة الرئيسية */
+    .invitation-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(229, 193, 123, 0.35);
+      border-radius: 28px;
+      padding: 46px 28px 40px;
+      text-align: center;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 30px rgba(229, 193, 123, 0.08);
+      overflow: hidden;
+      animation: cardEntrance 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* إطار داخلي ذهبي رفيع */
+    .invitation-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(229, 193, 123, 0.22);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* زخارف الورود في الزوايا */
+    .floral-corner {
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      pointer-events: none;
+      opacity: 0.88;
+      z-index: 1;
+    }
+
+    .floral-top-right {
+      top: -12px;
+      right: -12px;
+    }
+
+    .floral-bottom-left {
+      bottom: -12px;
+      left: -12px;
+      transform: rotate(180deg);
+    }
+
+    /* الآية القرآنية */
+    .quran-verse {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      padding: 0 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      width: 75%;
+    }
+
+    .divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-primary);
+      transform: rotate(45deg);
+    }
+
+    .intro-subtitle {
+      font-size: 0.98rem;
+      color: rgba(253, 248, 240, 0.85);
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+
+    /* أسماء العروسين */
+    .couple-names {
+      margin: 14px 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .couple-names h1 {
+      font-family: 'Amiri', serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff3d1 0%, var(--gold-primary) 50%, #c89d4c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    .ampersand {
+      display: inline-block;
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin: 0 10px;
+      -webkit-text-fill-color: var(--gold-light);
+    }
+
+    .invite-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(253, 248, 240, 0.92);
+      margin-bottom: 24px;
+      padding: 0 8px;
+    }
+
+    /* صندوق التاريخ والمكان */
+    .details-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(229, 193, 123, 0.25);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-label {
+      font-size: 0.82rem;
+      color: var(--gold-primary);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .detail-sub {
+      font-size: 0.92rem;
+      color: rgba(253, 248, 240, 0.8);
+    }
+
+    /* العد التنازلي */
+    .countdown-title {
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .time-box {
+      background: rgba(25, 3, 9, 0.55);
+      border: 1px solid rgba(229, 193, 123, 0.28);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      line-height: 1.2;
+    }
+
+    .time-box small {
+      font-size: 0.78rem;
+      color: rgba(253, 248, 240, 0.8);
+    }
+
+    /* الأزرار */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 55%, var(--gold-dark) 100%);
+      color: #2b0610;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(229, 193, 123, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(229, 193, 123, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 193, 123, 0.4);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(229, 193, 123, 0.12);
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 0.88rem;
+      color: rgba(253, 248, 240, 0.72);
+    }
+
+    @media (max-width: 420px) {
+      .invitation-card {
+        padding: 38px 18px 32px;
+      }
+      .couple-names h1 {
+        font-size: 2.55rem;
+      }
+      .quran-verse {
+        font-size: 1.12rem;
+      }
+      .floral-corner {
+        width: 115px;
+        height: 115px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- حاوية بتلات الورد المتحركة -->
+  <div class="petals-container" id="petals"></div>
+
+  <main class="invitation-card">
+    <!-- زخرفة ورود الزاوية العلوية اليمنى -->
+    <svg class="floral-corner floral-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M190 10C150 20 120 55 115 95C145 85 175 55 190 10Z" fill="#8e1b38" opacity="0.7"/>
+      <path d="M185 20C140 15 95 35 75 70C115 70 155 50 185 20Z" fill="#a82446" opacity="0.65"/>
+      <circle cx="155" cy="45" r="24" fill="#7a132c" stroke="#e5c17b" stroke-width="1.2"/>
+      <path d="M155 27C165 27 173 35 173 45C173 55 165 63 155 63C145 63 137 55 137 45C137 35 145 27 155 27Z" stroke="#f6e2b3" stroke-width="1" opacity="0.8"/>
+      <path d="M155 34C161 34 166 39 166 45C166 51 161 56 155 56C149 56 144 51 144 45C144 39 149 34 155 34Z" fill="#b8294b" stroke="#e5c17b" stroke-width="1"/>
+      <circle cx="115" cy="30" r="14" fill="#961d3b" stroke="#e5c17b" stroke-width="1"/>
+      <circle cx="170" cy="85" r="15" fill="#961d3b" stroke="#e5c17b" stroke-width="1"/>
+      <path d="M135 65C110 80 95 105 90 130" stroke="#e5c17b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M130 25C100 20 75 30 55 48" stroke="#e5c17b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="90" cy="130" r="3" fill="#e5c17b"/>
+      <circle cx="55" cy="48" r="3" fill="#e5c17b"/>
+    </svg>
+
+    <!-- زخرفة ورود الزاوية السفلية اليسرى -->
+    <svg class="floral-corner floral-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M190 10C150 20 120 55 115 95C145 85 175 55 190 10Z" fill="#8e1b38" opacity="0.7"/>
+      <path d="M185 20C140 15 95 35 75 70C115 70 155 50 185 20Z" fill="#a82446" opacity="0.65"/>
+      <circle cx="155" cy="45" r="24" fill="#7a132c" stroke="#e5c17b" stroke-width="1.2"/>
+      <path d="M155 27C165 27 173 35 173 45C173 55 165 63 155 63C145 63 137 55 137 45C137 35 145 27 155 27Z" stroke="#f6e2b3" stroke-width="1" opacity="0.8"/>
+      <path d="M155 34C161 34 166 39 166 45C166 51 161 56 155 56C149 56 144 51 144 45C144 39 149 34 155 34Z" fill="#b8294b" stroke="#e5c17b" stroke-width="1"/>
+      <circle cx="115" cy="30" r="14" fill="#961d3b" stroke="#e5c17b" stroke-width="1"/>
+      <circle cx="170" cy="85" r="15" fill="#961d3b" stroke="#e5c17b" stroke-width="1"/>
+      <path d="M135 65C110 80 95 105 90 130" stroke="#e5c17b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M130 25C100 20 75 30 55 48" stroke="#e5c17b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="90" cy="130" r="3" fill="#e5c17b"/>
+      <circle cx="55" cy="48" r="3" fill="#e5c17b"/>
+    </svg>
+
+    <!-- المقدمة القرآنية -->
+    <p class="quran-verse">
+      «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»
+    </p>
+
+    <div class="divider">
+      <span class="divider-line"></span>
+      <span class="divider-diamond"></span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="intro-subtitle">بكل الحب والسعادة نتشرف بدعوتكم لحضور حفل زفاف</p>
+
+    <!-- أسماء العروسين -->
+    <div class="couple-names">
+      <h1>علاء <span class="ampersand">&amp;</span> خلود</h1>
+    </div>
+
+    <p class="invite-text">
+      حضوركم يضفي على ليلتنا بهجةً وسرورًا، وتكتمل فرحتنا بمشاركتكم لنا هذه اللحظات السعيدة.
+    </p>
+
+    <!-- تفاصيل الزمان والمكان -->
+    <section class="details-box">
+      <div class="detail-item">
+        <span class="detail-label">التاريخ</span>
+        <span class="detail-value">الخميس 10 ديسمبر 2026</span>
+        <span class="detail-sub">10 / 12 / 2026</span>
+      </div>
+
+      <div class="divider" style="margin: 2px auto; width: 55%;">
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-label">المكان</span>
+        <span class="detail-value">قاعة لاجونا</span>
+        <span class="detail-sub">المريوطية - طريق سقارة</span>
+      </div>
+    </section>
+
+    <!-- العد التنازلي -->
+    <p class="countdown-title">العد التنازلي لليلة العمر</p>
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>يوم</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>ساعة</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>دقيقة</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>ثانية</small>
+      </div>
+    </div>
+
+    <!-- أزرار اللوكيشن والتقويم -->
+    <div class="actions">
+      <a href="https://maps.app.goo.gl/NuB8fDWHtPWTkyzFA" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        لوكيشن القاعة على الخريطة
+      </a>
+
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AD%D9%81%D9%84+%D8%B2%D9%81%D8%A7%D9%81+%D8%B9%D9%84%D8%A7%D8%A1+%D9%88%D8%AE%D9%84%D9%88%D8%AF&dates=20261210T180000/20261210T235900&location=%D9%82%D8%A7%D8%B9%D8%A9+%D9%84%D8%A7%D8%AC%D9%88%D9%86%D8%A7+%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D9%88%D8%B7%D9%8A%D8%A9+%D8%B7%D8%B1%D9%8A%D9%82+%D8%B3%D9%82%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        إضافة الموعد إلى التقويم
+      </a>
+    </div>
+
+    <p class="footer-note">نتشرف بحضوركم الكريم .. العاقبة عندكم في المسرات</p>
+  </main>
+
+  <script>
+    // 1. إنشاء بتلات الورد المتساقطة في الخلفية
+    const petalsContainer = document.getElementById('petals');
+    const petalCount = 18;
+
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      const size = Math.random() * 14 + 10;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.75}px`;
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDuration = `${Math.random() * 8 + 9}s`;
+      petal.style.animationDelay = `${Math.random() * 8}s`;
+      petalsContainer.appendChild(petal);
+    }
+
+    // 2. العد التنازلي ليوم 10 ديسمبر 2026 الساعة 7 مساءً
+    const weddingDate = new Date("2026-12-10T19:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div style="grid-column: span 4; color: #f6e2b3; font-weight: 700; padding: 10px;">اليوم نحتفل معًا بزفاف علاء وخلود!</div>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, '0');
+      document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
